@@ -1,0 +1,24 @@
+
+.rating {
+  direction: rtl;
+  unicode-bidi: bidi-override;
+  font-size: 1.8rem;
+}
+
+.rating input {
+  display: none;
+}
+
+.rating label {
+  color: #ccc;
+  cursor: pointer;
+}
+
+.rating input:checked ~ label {
+  color: gold;
+}
+
+.rating label:hover,
+.rating label:hover ~ label {
+  color: gold;
+}

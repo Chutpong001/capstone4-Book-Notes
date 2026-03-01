@@ -1,0 +1,124 @@
+<%- include("partials/header.ejs") %>
+
+
+    <div class="container">
+        <div class="row">
+            <form action="/search" method="post">
+                <div class="input-group">
+                    <input type="text" name="isbn" class="form-control" placeholder="Input ISBN">
+                    <button type="submit" class="btn btn-secondary"> Search </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <form action="<%= editId ? '/update/' + editId : '/add' %>" method="post">
+        <div class="container input-group">
+            <div class="row">
+
+                <div class="col-12">
+                    <label class="form-label">ISBN no.</label>
+                    <input type="text" class="form-control" name="isbn" value="<%= isbn || '' %>">
+                </div>
+                <div class="col-6">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" name="title" value="<%= title || '' %>">
+                    <% if (isbn) { %>
+                        <img class="img-fluid mt-3" src="https://covers.openlibrary.org/b/isbn/<%= isbn %>-L.jpg">
+                        <% } %>
+                </div>
+                <div class="col-6"> <label class="form-label">Author</label>
+                    <input type="text" class="form-control" name="author" value="<%= author || '' %>">
+                    <% if (ol) { %>
+                        <img class="img-fluid mt-3" src="https://covers.openlibrary.org/a/olid/<%= ol %>-L.jpg">
+                        <% } %>
+                </div>
+                <div class="col-12">
+                    <label for="exampleFormControlTextarea1">Subtitle</label>
+                    <textarea class="form-control" rows="3" name="subtitle"><%= subtitle || '' %></textarea>
+                </div>
+                <div class="form-group col-12">
+                    <label for="form-label">Review</label>
+                    <textarea class="form-control" name="review" rows="3"><%= review || '' %></textarea>
+                </div>
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label d-block">Rating</label>
+                            <div class="rating">
+                                <input type="radio" name="rating" value="5" id="star5" <%=rating==5 ? 'checked' : '' %>>
+                                <label for="star5">★★★★★</label>
+                                <input type="radio" name="rating" value="4" id="star4" <%=rating==4 ? 'checked' : '' %>>
+                                <label for="star4">★★★★</label>
+                                <input type="radio" name="rating" value="3" id="star3" <%=rating==3 ? 'checked' : '' %>>
+                                <label for="star3">★★★</label>
+                                <input type="radio" name="rating" value="2" id="star2" <%=rating==2 ? 'checked' : '' %>>
+                                <label for="star2">★★</label>
+                                <input type="radio" name="rating" value="1" id="star1" <%=rating==1 ? 'checked' : '' %>>
+                                <label for="star1">★</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <label for="date_read" class="form-label">Date Read</label>
+                            <input type="date" class="form-control" id="date_read" name="date_read"
+                                value="<%= date_read || '' %>">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-lg mt-3" type="submit">
+                    <%= editId ? 'Update Book' : 'Add Book' %>
+                </button>
+            </div>
+        </div>
+    </form>
+
+
+    <% books.forEach(book=> { %>
+        <hr>
+        <div class="container">
+            <div class="row">
+                <div class="col-3">
+                    <figure>
+                        <img src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg" loading="lazy"
+                            alt="<%= book.title %>">
+                    </figure>
+                </div>
+                <div class="col-9" data-rating="<%= book.rating %>"
+                    data-title="<%= book.title %> - by <%= book.author %>"
+                    data-date="<%= book.date_read.toISOString().split('T')[0] %>">
+
+                    <h2>
+                        <%= book.title %> - by <%= book.author %>
+                    </h2>
+                    <p>
+                        <%= book.subtitle %>
+                    </p>
+                    <small>
+                        Date read: <%= book.date_read.toISOString().split('T')[0] %>.
+                            How strongly I recommend it:
+                            <strong>
+                                <%= book.rating %>
+                            </strong>/5
+                    </small>
+                    <p>
+                        My comment : <%= book.notes %>
+                    </p>
+                    <div class="mt-2">
+                        <a href="/edit/<%= book.id %>" class="btn btn-sm btn-warning">Edit</a>
+
+                        <form action="/delete/<%= book.id %>" method="post" style="display:inline;">
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this book?')">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <% }) %>
+
+            <%- include("partials/footer.ejs") %>
